@@ -136,6 +136,12 @@ void Track::Update(const Detection* detection, double deltaTime)
 
     velocity = Point2d(vx, vy);
 
+    if (detection == nullptr && boundingBox.width > 0 && boundingBox.height > 0)
+    {
+        boundingBox.x = currentCenter.x - boundingBox.width / 2;
+        boundingBox.y = currentCenter.y - boundingBox.height / 2;
+    }
+
     speed = sqrt(
         velocity.x * velocity.x +
         velocity.y * velocity.y

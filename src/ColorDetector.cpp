@@ -235,8 +235,8 @@ void ColorDetector::detectAll(const Mat& frame, Mat& mask, Mat& result, vector<D
         }
         Rect boundingBox = boundingRect(contour);
 
-        Point center(boundingBox.x / 2 + boundingBox.width / 2,
-                     boundingBox.y / 2 + boundingBox.height / 2);
+        Point center(boundingBox.x + boundingBox.width / 2,
+                     boundingBox.y + boundingBox.height / 2);
 
         Detection detection
         {
