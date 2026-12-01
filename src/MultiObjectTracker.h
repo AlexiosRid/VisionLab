@@ -10,10 +10,7 @@ using namespace cv;
 class MultiObjectTracker
 {
 public:
-    void Update(
-        const vector<Detection>& detections,
-        double deltaTime
-    );
+    void Update(const vector<Detection>& detections, double deltaTime);
 
     void Draw(Mat& frame);
 
@@ -25,5 +22,4 @@ private:
     int nextTrackId = 1;
 
     double maxAssociationDistance = 80.0;
-    double minIoU = 0.05;
 };

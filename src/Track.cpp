@@ -27,7 +27,7 @@ void Track::InitializeKalman(const Point& center)
     kalman.measurementMatrix.at<float>(1, 1) = 1.0f;
 
     kalman.measurementNoiseCov =
-        Mat::eye(2, 2, CV_32F) * 3.0f;
+        Mat::eye(2, 2, CV_32F) * 4.0f;
 
     kalman.processNoiseCov = Mat::zeros(4, 4, CV_32F);
 
@@ -78,7 +78,7 @@ void Track::Update(const Detection* detection, double deltaTime)
 
     float dt = static_cast<float>(deltaTime);
 
-    float q = 175.0f;
+    float q = 300.0f;
 
     float dt2 = dt * dt;
     float dt3 = dt2 * dt;

@@ -217,6 +217,11 @@ void ColorDetector::detectAll(const Mat& frame, Mat& mask, Mat& result, vector<D
         inRange(hsv, Scalar(hMin, sMin, vMin), Scalar(hMax, sMax, vMax), mask);
     }
 
+    Mat kernel = getStructuringElement(MORPH_ELLIPSE, Size(5, 5));
+
+    morphologyEx(mask, mask, MORPH_OPEN, kernel);
+    morphologyEx(mask, mask, MORPH_CLOSE, kernel);
+
     result = frame.clone();
 
     vector<vector<Point>> contours;
