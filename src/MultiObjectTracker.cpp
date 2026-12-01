@@ -1,3 +1,4 @@
+
 #include "MultiObjectTracker.h"
 
 #include <algorithm>
@@ -5,39 +6,59 @@
 
 
 void MultiObjectTracker::Update(
-    const vector<Detection>& detections,
+    const std::vector<Detection>& detections,
     double deltaTime
 )
 {
-    vector<bool> detectionAssigned(
+    std::vector<bool> detectionAssigned(
         detections.size(),
         false
     );
 
     for (Track& track : tracks)
     {
-        Point predictedCenter =
+        cv::Point predictedCenter =
             track.GetPredictedCenter(deltaTime);
 
         int bestDetectionIndex = -1;
 
-        double minDistance = maxAssociationDistance;
+        double bestScore = -1.0;
 
         for (size_t i = 0; i < detections.size(); i++)
         {
             if (detectionAssigned[i])
                 continue;
 
-            Point detectionCenter = detections[i].center;
+            const Detection& detection = detections[i];
 
-            double dx = predictedCenter.x - detectionCenter.x;
-            double dy = predictedCenter.y - detectionCenter.y;
+            double dx =
+                predictedCenter.x - detection.center.x;
 
-            double distance = sqrt(dx * dx + dy * dy);
+            double dy =
+                predictedCenter.y - detection.center.y;
 
-            if (distance < minDistance)
+            double distance = std::sqrt(dx * dx + dy * dy);
+
+            if (distance > maxAssociationDistance)
+                continue;
+
+            double iou = track.CalculateIoU(
+                detection.boundingBox
+            );
+
+            if (iou < minIoU)
+                continue;
+
+            double distanceScore =
+                1.0 - distance / maxAssociationDistance;
+
+            double score =
+                0.6 * distanceScore +
+                0.4 * iou;
+
+            if (score > bestScore)
             {
-                minDistance = distance;
+                bestScore = score;
                 bestDetectionIndex = static_cast<int>(i);
             }
         }
@@ -58,7 +79,7 @@ void MultiObjectTracker::Update(
     }
 
     tracks.erase(
-        remove_if(
+        std::remove_if(
             tracks.begin(),
             tracks.end(),
             [](const Track& track)
@@ -82,7 +103,7 @@ void MultiObjectTracker::Update(
 }
 
 
-void MultiObjectTracker::Draw(Mat& frame)
+void MultiObjectTracker::Draw(cv::Mat& frame)
 {
     for (Track& track : tracks)
     {

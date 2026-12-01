@@ -12,6 +12,7 @@
 
 using namespace std;
 using namespace cv;
+using namespace chrono;
 
 int main()
 {
@@ -35,7 +36,7 @@ int main()
 
     vector<Detection> detections;
 
-    auto lastTime = chrono::steady_clock::now();
+    auto lastTime = steady_clock::now();
 
     double fps = 0.0;
 
@@ -47,10 +48,10 @@ int main()
             break;
         }
 
-        auto currentTime = chrono::steady_clock::now();
+        auto currentTime = steady_clock::now();
 
         double deltaTime =
-            chrono::duration<double>(
+            duration<double>(
                 currentTime - lastTime
             ).count();
 

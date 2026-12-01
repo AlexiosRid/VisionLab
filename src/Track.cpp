@@ -305,3 +305,22 @@ string Track::GetDirection() const
 {
     return direction;
 }
+
+double Track::CalculateIoU(const Rect& otherBox) const
+{
+    int xA = max(boundingBox.x, otherBox.x);
+    int yA = max(boundingBox.y, otherBox.y);
+    int xB = min(boundingBox.x + boundingBox.width, otherBox.x + otherBox.width);
+    int yB = min(boundingBox.y + boundingBox.height, otherBox.y + otherBox.height);
+
+    int interWidth = max(0, xB - xA);
+    int interHeight = max(0, yB - yA);
+    double interArea = static_cast<double>(interWidth * interHeight);
+
+    double boxAArea = static_cast<double>(boundingBox.area());
+    double boxBArea = static_cast<double>(otherBox.area());
+
+    double iou = interArea / (boxAArea + boxBArea - interArea);
+
+    return iou;
+}

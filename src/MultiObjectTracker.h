@@ -8,18 +8,19 @@ class MultiObjectTracker
 {
 public:
     void Update(
-        const vector<Detection>& detections,
+        const std::vector<Detection>& detections,
         double deltaTime
     );
 
-    void Draw(Mat& frame);
+    void Draw(cv::Mat& frame);
 
     size_t GetTrackCount() const;
 
 private:
-    vector<Track> tracks;
+    std::vector<Track> tracks;
 
     int nextTrackId = 1;
 
     double maxAssociationDistance = 80.0;
+    double minIoU = 0.05;
 };

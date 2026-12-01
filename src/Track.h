@@ -29,6 +29,7 @@ public:
     Point GetCurrentCenter() const;
     Point GetPredictedCenter(double deltaTime) const;
     Rect GetBoundingBox() const;
+    double CalculateIoU(const Rect& otherBox) const;
 
     double GetSpeed() const;
     string GetDirection() const;
