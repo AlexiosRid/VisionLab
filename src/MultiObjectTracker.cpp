@@ -1,4 +1,3 @@
-
 #include "MultiObjectTracker.h"
 
 #include <algorithm>
